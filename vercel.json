@@ -1,9 +1,18 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "app.py": {
-      "includeFiles": "{templates,static}/**",
-      "excludeFiles": "{tests/**,.pytest_cache/**}"
+  "services": {
+    "cybershield": {
+      "root": ".",
+      "entrypoint": "app:app",
+      "buildCommand": "pip install -r requirements.txt"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "type": "service",
+        "service": "cybershield"
+      }
+    }
+  ]
 }
