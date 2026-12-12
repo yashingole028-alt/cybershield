@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Terms of use: CyberShield{% endblock %}
+{% block lang_switch %}{% endblock %}
+{% block main %}
+<article class="column legal">
+  <h1>Terms of use</h1>
+  <p class="lead">CyberShield is a community engagement project made by students to teach people how to spot online fraud. By using it you agree to the points below.</p>
+
+  <h2>It is a teaching tool</h2>
+  <p>The checkers look for common warning signs using fixed rules. They do not contact banks, query threat databases, or open the links you paste. A low score does not mean a message or website is safe, and a high score does not prove it is a scam. When you are unsure, verify through the official app or a phone number you already trust.</p>
+
+  <h2>Not professional advice</h2>
+  <p>Nothing here is legal, financial or police advice. If you have lost money, call the National Cyber Crime Helpline on 1930 and report at <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>.</p>
+
+  <h2>What you agree to</h2>
+  <ul class="plain-list">
+    <li>Do not enter real passwords, OTPs, UPI PINs, card numbers or bank details.</li>
+    <li>Do not use the quiz or pledge counters to record false results.</li>
+    <li>Do not use the site to build or test real scam messages against other people.</li>
+  </ul>
+
+  <h2>No guarantee</h2>
+  <p>The site is provided as it is, without any promise that it will be available or error free. The people who built it are not responsible for decisions made using its results.</p>
+
+  <h2>Quiz data</h2>
+  <p>Quiz and pledge data is anonymous and is used only to show awareness results for community sessions. See the <a href="{{ url_for('privacy') }}">privacy page</a> for details.</p>
+
+  <p><a href="{{ url_for('home') }}">Back to CyberShield</a></p>
+</article>
+{% endblock %}

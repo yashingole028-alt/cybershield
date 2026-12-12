@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CyberShield: check messages and links for scams{% endblock %}</title>
+  <meta name="description" content="Check suspicious messages, links and passwords, take a scam safety quiz, and learn what to do after online fraud in India.">
+  <!-- PWA -->
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <meta name="theme-color" content="#14212f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CyberShield">
+  <!-- Icons -->
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='favicon.svg') }}">
+  <!-- Fonts -->
+  <link rel="preload" href="{{ url_for('static', filename='fonts/atkinson-hyperlegible-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z M12 10v4.5 M12 17.2v.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6 M20 4l-9 9 M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <div class="helpline-strip no-print">
+    <div class="wrap strip-inner">
+      <p><span data-i18n="strip_text">Lost money to a scam? Call the cyber crime helpline now:</span> <a class="strip-number" href="tel:1930">1930</a></p>
+      <a class="strip-link" href="/#guide" data-section="guide" data-focus="emergency-box" data-i18n="strip_link">What to do next</a>
+    </div>
+  </div>
+
+  <header class="site-header no-print">
+    <div class="wrap header-inner">
+      <a class="brand" href="/#scam" data-section="scam" aria-label="CyberShield home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <path d="M16 3 5 7v8c0 7 5 12 11 14 6-2 11-7 11-14V7z" fill="#14212f"/>
+          <path d="m11 16 4 4 7-8" fill="none" stroke="#ffd84d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>CyberShield</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="/#scam" data-section="scam" data-i18n="nav_scam">Message checker</a>
+        <a href="/#url" data-section="url" data-i18n="nav_url">Link checker</a>
+        <a href="/#password" data-section="password" data-i18n="nav_password">Password lab</a>
+        <a href="/#quiz" data-section="quiz" data-i18n="nav_quiz">Quiz</a>
+        <a href="/#guide" data-section="guide" data-i18n="nav_guide">Guide</a>
+        <a href="/#dashboard" data-section="dashboard" data-i18n="nav_dashboard">Results and poster</a>
+      </nav>
+
+      {% block lang_switch %}
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="mr" aria-pressed="false" lang="mr">मराठी</button>
+        <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+      </div>
+      {% endblock %}
+    </div>
+  </header>
+
+  <main id="main" class="wrap main-wrap" tabindex="-1">
+    <noscript><p class="notice">CyberShield needs JavaScript to run its checkers. Please turn JavaScript on in your browser.</p></noscript>
+    {% block main %}{% endblock %}
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer_note">CyberShield is a student community project. It can miss scams and can flag harmless messages, so use it to learn, not as the final word.</p>
+      <p class="footer-links">
+        <a href="{{ url_for('privacy') }}" data-i18n="footer_privacy">Privacy</a>
+        <a href="{{ url_for('terms') }}" data-i18n="footer_terms">Terms of use</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+  {% block scripts %}{% endblock %}
+
+  <script>
+    // Register service worker for offline support
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js')
+          .catch(() => { /* SW registration is best-effort */ });
+      });
+    }
+  </script>
+</body>
+</html>

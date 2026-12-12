@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Privacy: CyberShield{% endblock %}
+{% block lang_switch %}{% endblock %}
+{% block main %}
+<article class="column legal">
+  <h1>Privacy</h1>
+  <p class="lead">CyberShield is built so that it does not need to know who you are. This page lists exactly what it handles.</p>
+
+  <h2>What is saved</h2>
+  <ul class="plain-list">
+    <li><strong>Quiz results.</strong> Your score, the number of questions, the session type you chose (before, after or practice) and the time. No name, phone number, email or device identifier is stored.</li>
+    <li><strong>Pledges.</strong> Only a count, with the time each pledge was taken.</li>
+  </ul>
+
+  <h2>What is checked but not saved</h2>
+  <ul class="plain-list">
+    <li><strong>Messages and links.</strong> Text you paste into the Message checker or Link checker is sent to this app's server, analysed, and returned. It is not written to the database. The app never opens the links you paste.</li>
+  </ul>
+
+  <h2>What never leaves your browser</h2>
+  <ul class="plain-list">
+    <li><strong>Passwords.</strong> The Password lab runs entirely in your browser. Even so, please type only made-up passwords.</li>
+  </ul>
+
+  <h2>Stored in your browser</h2>
+  <ul class="plain-list">
+    <li>Your language choice, and whether you have already taken the pledge on this device. You can clear this from your browser settings.</li>
+  </ul>
+
+  <h2>Cookies and third parties</h2>
+  <p>CyberShield sets no cookies, has no analytics or advertising, and loads its fonts from its own server. It makes no requests to other websites.</p>
+
+  <h2>Please do not enter</h2>
+  <p>Real passwords, OTPs, UPI PINs, card numbers or bank details, in any box on this site.</p>
+
+  <h2 lang="mr">थोडक्यात (मराठी)</h2>
+  <p lang="mr">फक्त क्विझचे गुण, सत्राचा प्रकार आणि वेळ, तसेच प्रतिज्ञांची संख्या सेव्ह होते. नाव, फोन नंबर किंवा ईमेल घेतला जात नाही. तपासण्यासाठी पेस्ट केलेले मेसेज आणि लिंक सेव्ह केल्या जात नाहीत. पासवर्ड लॅबमधील मजकूर तुमच्या ब्राउझरबाहेर जात नाही. कृपया खरे पासवर्ड, OTP, PIN किंवा बँक तपशील कुठेही टाकू नका.</p>
+
+  <p><a href="{{ url_for('home') }}">Back to CyberShield</a></p>
+</article>
+{% endblock %}

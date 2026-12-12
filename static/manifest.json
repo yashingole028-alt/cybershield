@@ -1,0 +1,20 @@
+{
+  "name": "CyberShield – Scam Safety",
+  "short_name": "CyberShield",
+  "description": "Check suspicious messages and links, take the scam safety quiz, and learn what to do after online fraud in India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#14212f",
+  "theme_color": "#14212f",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/static/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "utilities"],
+  "screenshots": []
+}

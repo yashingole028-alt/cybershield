@@ -1,0 +1,387 @@
+{% extends "base.html" %}
+
+{% block main %}
+<!-- Message checker and scam simulator -->
+<section id="scam" class="view active" aria-labelledby="h-scam">
+  <div class="split">
+    <div class="split-main">
+      <h1 id="h-scam" data-i18n="scam_title">Check a suspicious message</h1>
+      <p class="lead" data-i18n="scam_lead">Paste an SMS, WhatsApp message or email. Risky phrases are marked and each one is explained. The text goes only to this app's server for checking and is never saved.</p>
+
+      <div class="panel">
+        <label class="field-label" for="message-input" data-i18n="msg_label">Message text</label>
+        <textarea id="message-input" rows="5" maxlength="4000" data-i18n-placeholder="msg_placeholder" placeholder="Paste the message here"></textarea>
+        <div class="btn-row">
+          <button id="analyse-message" class="btn btn-primary" type="button" data-i18n="scan_btn">Check message</button>
+          <button id="clear-message" class="btn btn-quiet" type="button" data-i18n="clear_btn">Clear</button>
+        </div>
+
+        <div class="samples">
+          <span data-i18n="samples_label">Try an example:</span>
+          <button type="button" class="chip" data-i18n="s_kyc" data-sample-msg="VK-BNKALRT URGENT: Your bank account will be blocked today. Click here to update KYC: http://bank-kyc-update.xyz/login">Bank KYC SMS</button>
+          <button type="button" class="chip" data-i18n="s_power" data-sample-msg="Electricity Board Alert: Your power will be disconnected tonight at 9:30 PM because your bill is unpaid. Call support and install AnyDesk immediately.">Electricity bill</button>
+          <button type="button" class="chip" data-i18n="s_qr" data-sample-msg="Scan this QR code and enter your UPI PIN to RECEIVE ₹5,000 refund immediately.">QR refund</button>
+          <button type="button" class="chip" data-i18n="s_friend" data-sample-msg="Hi, I'm your friend. I'm stuck somewhere. No phone! Please send ₹5,000 urgently.">Friend in trouble</button>
+          <button type="button" class="chip" data-i18n="s_job" data-sample-msg="Congratulations! Pay ₹999 registration fee today to get a guaranteed ₹50,000/month work from home job.">Job offer</button>
+          <button type="button" class="chip" data-i18n="s_arrest" data-sample-msg="This is CBI officer speaking. A case of money laundering has been registered against you. You are under digital arrest. Do not leave your home or tell anyone. Stay on this video call.">Digital arrest</button>
+          <button type="button" class="chip" data-i18n="s_courier" data-sample-msg="FedEx Alert: Your parcel has been detained at customs. Pay ₹499 customs duty immediately to release it: http://fedex-customs-pay.xyz/release">Fake courier</button>
+          <button type="button" class="chip" lang="mr" data-i18n="s_mr" data-sample-msg="तुमचे बँक खाते आज बंद होईल! तात्काळ केवायसी पूर्ण करण्यासाठी लिंक उघडा आणि ओटीपी शेअर करा: http://bank-kyc-update.xyz/login">मराठी KYC संदेश</button>
+          <button type="button" class="chip" data-i18n="s_real" data-sample-msg="Your OTP for the transaction of Rs 1,250 at a store is 482913. Do not share this OTP with anyone. -Your Bank">Genuine OTP message</button>
+        </div>
+
+        <p id="message-error" class="error-text" role="alert"></p>
+      </div>
+
+      <div id="message-result" class="result hidden" aria-live="polite" tabindex="-1"></div>
+    </div>
+
+    <aside class="split-side" aria-labelledby="h-sim">
+      <h2 id="h-sim" data-i18n="sim_title">What would you do?</h2>
+      <p class="muted" data-i18n="sim_sub">A message arrives on your phone. Pick a response.</p>
+      <div id="sim-stage"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- Link checker -->
+<section id="url" class="view" aria-labelledby="h-url">
+  <div class="column">
+    <h1 id="h-url" data-i18n="url_title">Check a web link</h1>
+    <p class="lead" data-i18n="url_lead">Paste a link to see how it is built and why it looks safe or risky. The app never opens the link.</p>
+
+    <div class="panel">
+      <label class="field-label" for="url-input" data-i18n="url_label">Web address</label>
+      <div class="input-row">
+        <input id="url-input" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="http://bank-kyc-update.xyz/login">
+        <button id="analyse-url" class="btn btn-primary" type="button" data-i18n="url_btn">Check link</button>
+      </div>
+      <div class="samples">
+        <span data-i18n="try_label">Try an example:</span>
+        <button type="button" class="chip mono" data-sample-url="https://example.com">example.com</button>
+        <button type="button" class="chip mono" data-sample-url="http://bank-kyc-update.xyz/login">bank-kyc-update.xyz</button>
+        <button type="button" class="chip mono" data-sample-url="https://sbi-kyc.verify-account.xyz/otp">sbi-kyc.verify-account.xyz</button>
+        <button type="button" class="chip mono" data-sample-url="https://bit.ly/claim-reward">bit.ly/claim-reward</button>
+        <button type="button" class="chip mono" data-sample-url="https://www.onlinesbi.sbi">onlinesbi.sbi</button>
+        <button type="button" class="chip mono" data-sample-url="http://fedex-customs-pay.xyz/release">fedex-customs-pay.xyz</button>
+      </div>
+      <p id="url-error" class="error-text" role="alert"></p>
+    </div>
+
+    <div id="url-result" class="result hidden" aria-live="polite" tabindex="-1"></div>
+  </div>
+</section>
+
+<!-- Password lab -->
+<section id="password" class="view" aria-labelledby="h-pw">
+  <div class="split split-even">
+    <div class="split-main">
+      <h1 id="h-pw" data-i18n="pw_title">Test a sample password</h1>
+      <p class="lead" data-i18n="pw_lead">Use a made-up password, never one you really use. What you type here stays in your browser.</p>
+
+      <div class="panel">
+        <label class="field-label" for="password-input" data-i18n="pw_label">Sample password</label>
+        <div class="input-row">
+          <input id="password-input" type="password" autocomplete="off" spellcheck="false" data-i18n-placeholder="pw_placeholder" placeholder="Type a made-up password">
+          <button id="toggle-password" class="btn btn-quiet" type="button" aria-controls="password-input" data-i18n="show">Show</button>
+        </div>
+        <div class="btn-row">
+          <button id="generate-passphrase" class="chip" type="button" data-i18n="pw_gen">Make a random passphrase</button>
+        </div>
+
+        <div class="meter" role="group" aria-labelledby="strength-label">
+          <div class="meter-track"><div id="strength-fill" class="meter-fill"></div></div>
+          <p class="meter-text"><strong id="strength-label" data-i18n="pw_untested">Not tested yet</strong> <span id="strength-note" class="muted"></span></p>
+        </div>
+
+        <ul id="password-warnings" class="warn-list hidden"></ul>
+        <ul id="password-feedback" class="check-list"></ul>
+        <p class="muted small" data-i18n="pw_caveat">This is a rough estimate. Attackers try common words and patterns first, so predictable passwords are weaker than the number suggests.</p>
+      </div>
+    </div>
+
+    <aside class="split-side">
+      <h2 data-i18n="pw_tips_title">Habits that protect accounts</h2>
+      <ul class="plain-list" id="pw-tips-list"></ul>
+      <p class="note-box" data-i18n="pw_privacy">Nothing typed in this tool is sent to the server or saved.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- Quiz -->
+<section id="quiz" class="view" aria-labelledby="h-quiz">
+  <div class="column">
+    <h1 id="h-quiz" data-i18n="quiz_title">Scam safety quiz</h1>
+    <p class="lead" data-i18n="quiz_lead">Questions about scams common in India. You see the explanation after each answer, and an answer is locked once you choose it.</p>
+
+    <div class="panel">
+      <fieldset class="phase-box">
+        <legend data-i18n="phase_label">Session type (set by the person running the session)</legend>
+        <div class="segmented" role="group">
+          <button type="button" class="seg" data-phase="pre" aria-pressed="false" data-i18n="phase_pre">Before the session</button>
+          <button type="button" class="seg" data-phase="post" aria-pressed="false" data-i18n="phase_post">After the session</button>
+          <button type="button" class="seg" data-phase="general" aria-pressed="true" data-i18n="phase_general">Practice</button>
+        </div>
+        <p class="muted small" data-i18n="phase_hint">Before and After scores are compared on the Results page. Practice scores are kept separate. No names are collected.</p>
+      </fieldset>
+
+      <div class="quiz-codes">
+        <div class="field-group">
+          <label class="field-label" for="anon-code-input" data-i18n="anon_code_label">Your anonymous code (optional)</label>
+          <input id="anon-code-input" type="text" class="input-sm" autocomplete="off" autocapitalize="characters" spellcheck="false"
+            data-i18n-placeholder="anon_code_placeholder" placeholder="e.g. STAR42" maxlength="20">
+          <p class="muted small" data-i18n="anon_code_hint">Use the same code before and after the session.</p>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="session-code-input" data-i18n="session_code_label">Session code (from your teacher)</label>
+          <input id="session-code-input" type="text" class="input-sm" autocomplete="off" autocapitalize="off" spellcheck="false"
+            data-i18n-placeholder="session_code_placeholder" placeholder="e.g. xK3mPq8v" maxlength="12">
+        </div>
+      </div>
+
+      <div class="quiz-meta">
+        <span id="quiz-progress-label"></span>
+      </div>
+      <div class="quiz-steps" id="quiz-steps" aria-hidden="true"></div>
+      <div id="quiz-content"><p class="muted" data-i18n="loading">Loading</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Guide -->
+<section id="guide" class="view" aria-labelledby="h-guide">
+  <div class="column wide">
+    <div class="title-row">
+      <div>
+        <h1 id="h-guide" data-i18n="guide_title">Fraud guide</h1>
+        <p class="lead" data-i18n="guide_lead">What to do if you have been scammed, the warning signs to look for, and a checklist to keep. Print it for a class or notice board.</p>
+      </div>
+      <button id="print-guide" class="btn btn-primary no-print" type="button" data-i18n="print_guide">Print this guide</button>
+    </div>
+
+    <div class="alert-panel" id="emergency-box" tabindex="-1">
+      <div class="alert-head">
+        <div>
+          <h2 data-i18n="emerg_heading">Already paid a scammer? Act in this order</h2>
+          <p data-i18n="emerg_sub">The first hour matters most, because banks can sometimes freeze the money.</p>
+        </div>
+        <div class="alert-actions">
+          <a class="helpline-number" href="tel:1930"><span class="num">1930</span> <span data-i18n="helpline_label">National Cyber Crime Helpline</span></a>
+          <a class="btn btn-primary no-print" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer"><span>cybercrime.gov.in</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><strong data-i18n="e1_t">Stop talking to the scammer</strong><span data-i18n="e1_d">Do not reply, pay more, or install anything they ask for.</span></li>
+        <li><strong data-i18n="e2_t">Call your bank or UPI app</strong><span data-i18n="e2_d">Report the transaction and ask them to block or hold it.</span></li>
+        <li><strong data-i18n="e3_t">Call 1930</strong><span data-i18n="e3_d">Give the transaction details, then file the complaint at cybercrime.gov.in.</span></li>
+        <li><strong data-i18n="e4_t">Keep the evidence</strong><span data-i18n="e4_d">Screenshots, transaction or UTR ID, phone numbers, UPI IDs and links.</span></li>
+        <li><strong data-i18n="e5_t">Secure your accounts</strong><span data-i18n="e5_d">Change passwords, turn on two-factor login, remove apps you were told to install.</span></li>
+      </ol>
+      <div class="evidence-row no-print">
+        <button id="copy-evidence" class="chip" type="button" data-i18n="copy_evidence">Copy the evidence list</button>
+        <span id="copy-status" class="muted small" role="status"></span>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <section aria-labelledby="h-flags">
+        <h2 id="h-flags" data-i18n="flags_title">Red flags (11 types)</h2>
+        <ol class="rule-list" id="guide-flags-list"></ol>
+      </section>
+      <section aria-labelledby="h-rules">
+        <h2 id="h-rules" data-i18n="rules_title">10 rules for staying safe</h2>
+        <ol class="rule-list" id="guide-rules-list"></ol>
+      </section>
+    </div>
+
+    <div class="two-col">
+      <section class="panel" aria-labelledby="h-check">
+        <div class="row-between">
+          <h2 id="h-check" data-i18n="chk_title">Before you act</h2>
+          <span id="checklist-status" class="count-tag no-print"></span>
+        </div>
+        <p class="muted" data-i18n="chk_sub">When in doubt: stop, verify, report.</p>
+        <div class="checklist">
+          <label class="check-row">
+            <input type="checkbox" class="safety-check">
+            <span><strong data-i18n="chk1_t">Before clicking:</strong> <span data-i18n="chk1_d">check who sent it and read the real domain name.</span></span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="safety-check">
+            <span><strong data-i18n="chk2_t">Before paying:</strong> <span data-i18n="chk2_d">confirm the person, amount and reason. You never enter a UPI PIN to receive money.</span></span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="safety-check">
+            <span><strong data-i18n="chk3_t">Before sharing:</strong> <span data-i18n="chk3_d">ask whether any genuine organisation needs your OTP, PIN or ID. None does.</span></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel pledge" aria-labelledby="h-pledge">
+        <h2 id="h-pledge" data-i18n="pledge_title">Community safety pledge</h2>
+        <blockquote data-i18n="pledge_quote">I will verify before I click, pay, or share.</blockquote>
+        <p class="muted"><span data-i18n="pledge_count_label">Pledges taken so far:</span> <strong id="pledge-total">0</strong></p>
+        <div class="btn-row no-print">
+          <button id="take-pledge" class="btn btn-primary" type="button" data-i18n="pledge_btn">Take the pledge</button>
+          <span id="pledge-message" class="ok-text" role="status"></span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Report a scam -->
+    <section class="panel" aria-labelledby="h-report">
+      <h2 id="h-report" data-i18n="report_title">Report a scam message</h2>
+      <p class="muted" data-i18n="report_lead">Seen a new scam in your area? Share an anonymised description to help others. No names, phone numbers or links, just the type and what it said.</p>
+      <form id="report-scam-form" class="report-form" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="report-category" data-i18n="report_cat_label">Scam type</label>
+          <select id="report-category" class="input-select" required></select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="report-description" data-i18n="report_desc_label">What did the message say? (anonymised)</label>
+          <textarea id="report-description" rows="3" maxlength="2000"
+            data-i18n-placeholder="report_desc_placeholder"
+            placeholder="e.g. Got a call saying my parcel is stuck at customs..." required></textarea>
+        </div>
+        <div class="field-group field-group-inline">
+          <label class="field-label" for="report-language" data-i18n="report_lang_label">Language</label>
+          <select id="report-language" class="input-select-sm">
+            <option value="en">English</option>
+            <option value="mr">मराठी</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+        </div>
+        <div class="btn-row">
+          <button id="report-submit-btn" type="submit" class="btn btn-primary" data-i18n="report_btn">Submit report</button>
+        </div>
+        <p id="report-status" class="muted small" role="status"></p>
+      </form>
+    </section>
+  </div>
+</section>
+
+<!-- Results and poster -->
+<section id="dashboard" class="view" aria-labelledby="h-dash">
+  <div class="column wide">
+    <div class="title-row no-print">
+      <div>
+        <h1 id="h-dash" data-i18n="dash_title">Results and poster</h1>
+        <p class="lead" data-i18n="dash_lead">Anonymous quiz scores from your awareness sessions, and a QR poster that lets people open this site on their phones.</p>
+      </div>
+    </div>
+
+    <div class="two-col no-print">
+      <section aria-labelledby="h-summary">
+        <h2 id="h-summary" data-i18n="summary_title">Summary</h2>
+        <div id="dash-summary"></div>
+      </section>
+      <section aria-labelledby="h-run">
+        <h2 id="h-run" data-i18n="run_title">Running a session</h2>
+        <ol class="rule-list">
+          <li data-i18n="run1">Create a session code on the Teacher mode panel. Share it with participants.</li>
+          <li data-i18n="run2">On the Quiz page, participants enter the session code and an optional anonymous personal code, then choose Before the session and take the quiz.</li>
+          <li data-i18n="run3">Show the Message checker and the scenarios. Talk through the red flags.</li>
+          <li data-i18n="run4">Everyone chooses After the session, enters the same personal code, and takes the quiz again.</li>
+          <li data-i18n="run5">Open the Teacher mode panel, enter your PIN, and read the per-question breakdown and paired improvement.</li>
+        </ol>
+        <p class="muted small" data-i18n="run_caveat">Paired scores (same anonymous code, pre and post) give a more reliable measure of change than group averages alone.</p>
+      </section>
+    </div>
+
+    <div class="two-col no-print">
+      <section aria-labelledby="h-impact">
+        <h2 id="h-impact" data-i18n="chart_impact_title">Before and after the session</h2>
+        <div id="chart-impact"></div>
+      </section>
+      <section aria-labelledby="h-dist">
+        <h2 id="h-dist" data-i18n="chart_dist_title">Score bands and recent scores</h2>
+        <div id="chart-distribution"></div>
+        <div id="chart-recent"></div>
+      </section>
+    </div>
+
+    <!-- Per-question breakdown -->
+    <section class="no-print" aria-labelledby="h-qstats">
+      <h2 id="h-qstats" data-i18n="chart_q_title">Per-question correct rate</h2>
+      <div id="chart-questions"></div>
+    </section>
+
+    <!-- Teacher mode panel -->
+    <section class="panel no-print" aria-labelledby="h-teacher">
+      <h2 id="h-teacher" data-i18n="teacher_mode_title">Teacher mode</h2>
+      <p class="muted" data-i18n="teacher_mode_lead">Create a session, view PIN-protected results, export to CSV, or reset data.</p>
+
+      <details>
+        <summary class="details-heading" data-i18n="teacher_create_heading">Create a new session</summary>
+        <form id="teacher-create-form" class="teacher-form" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="teacher-label" data-i18n="teacher_label_label">Session label (optional)</label>
+            <input id="teacher-label" type="text" class="input-sm" data-i18n-placeholder="teacher_label_placeholder"
+              placeholder="e.g. Ward 5 Session 1" maxlength="80">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="teacher-pin" data-i18n="teacher_pin_label">PIN (at least 4 characters)</label>
+            <input id="teacher-pin" type="password" class="input-sm" data-i18n-placeholder="teacher_pin_placeholder"
+              placeholder="Choose a PIN" minlength="4" maxlength="64" required>
+          </div>
+          <div class="btn-row">
+            <button id="teacher-create-btn" type="submit" class="btn btn-primary" data-i18n="teacher_create_btn">Create session</button>
+          </div>
+          <p id="teacher-create-status" class="muted small" role="status"></p>
+        </form>
+      </details>
+
+      <details>
+        <summary class="details-heading" data-i18n="teacher_view_heading">View or export session results</summary>
+        <div class="teacher-form">
+          <div class="field-group">
+            <label class="field-label" for="teacher-view-code" data-i18n="teacher_code_label">Session code</label>
+            <input id="teacher-view-code" type="text" class="input-sm" data-i18n-placeholder="teacher_code_placeholder"
+              placeholder="e.g. xK3mPq8v" maxlength="12">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="teacher-view-pin" data-i18n="teacher_pin2_label">PIN</label>
+            <input id="teacher-view-pin" type="password" class="input-sm" maxlength="64">
+          </div>
+          <div class="btn-row">
+            <button id="teacher-load-btn" type="button" class="btn btn-primary" data-i18n="teacher_load_btn">Load results</button>
+            <button id="teacher-export-btn" type="button" class="btn btn-quiet" disabled data-i18n="teacher_export_btn">Export CSV</button>
+            <button id="teacher-reset-btn" type="button" class="btn btn-quiet btn-danger" disabled data-i18n="teacher_reset_btn">Reset session data</button>
+          </div>
+          <p id="teacher-view-status" class="muted small" role="status"></p>
+        </div>
+      </details>
+    </section>
+
+    <section class="poster" id="qr-poster" aria-labelledby="h-poster">
+      <div class="poster-text">
+        <h2 id="h-poster">Scan to test yourself against online scams<br><span lang="mr">ऑनलाइन फसवणुकीविरुद्ध स्वतःची चाचणी घ्या</span><span lang="hi">Online scams से खुद को test करें</span></h2>
+        <ol class="poster-steps">
+          <li>Scan the code and paste a message you received. <span lang="mr">कोड स्कॅन करा आणि तुम्हाला आलेला मेसेज तपासा.</span><span lang="hi">Code scan करें और message check करें।</span></li>
+          <li>Take the quiz. <span lang="mr">प्रश्नमंजुषा सोडवा.</span><span lang="hi">Quiz दें।</span></li>
+          <li>Never share your OTP or PIN. <span lang="mr">OTP किंवा PIN कधीही सांगू नका.</span><span lang="hi">OTP या PIN कभी share न करें।</span></li>
+        </ol>
+        <p class="poster-help">Lost money? Call <strong>1930</strong> and report at cybercrime.gov.in <span lang="mr">पैसे गेले? 1930 वर कॉल करा.</span> <span lang="hi">पैसे गए? 1930 पर कॉल करें।</span></p>
+      </div>
+      <figure class="poster-qr">
+        <div id="qr-svg-container" class="qr-box" role="img" aria-label="QR code that opens CyberShield"></div>
+        <figcaption id="qr-caption" class="mono"></figcaption>
+      </figure>
+    </section>
+
+    <div class="panel qr-controls no-print">
+      <label class="field-label" for="qr-url-input" data-i18n="qr_url_label">Address the QR code opens</label>
+      <div class="input-row">
+        <input id="qr-url-input" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="106">
+        <button id="update-qr" class="btn btn-quiet" type="button" data-i18n="qr_update_btn">Update QR code</button>
+        <button id="print-poster" class="btn btn-primary" type="button" data-i18n="print_poster_btn">Print poster</button>
+      </div>
+      <p id="qr-network-note" class="muted small"></p>
+      <p id="qr-error" class="error-text" role="alert"></p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

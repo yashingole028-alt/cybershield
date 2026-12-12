@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+cybershield.db
+.venv/
+.pytest_cache/
+.vercel/

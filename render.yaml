@@ -1,0 +1,15 @@
+# Free web service. Quiz scores live in SQLite on the instance disk and
+# reset when Render spins the service down or redeploys it.
+services:
+  - type: web
+    name: cybershield
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 60
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.2"
+      - key: TRUST_PROXY
+        value: "1"
